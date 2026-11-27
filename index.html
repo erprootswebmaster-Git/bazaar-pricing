@@ -113,10 +113,33 @@
     .plans { grid-template-columns: 1fr; }
     .plan .cost { font-size: 26px; }
   }
+  .dl { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
+  .dl:hover { background: #E55305; }
+  @page { size: A4; margin: 12mm 10mm; }
   @media print {
+    html { zoom: 0.72; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body { background: #fff; }
-    section { padding: 32px 0; }
+    .dl { display: none; }
+    .wrap { max-width: none; padding: 0 8px; }
+    .hero { padding: 28px 0 32px; }
+    h1 { font-size: 40px; }
+    h2 { font-size: 30px; }
+    section { padding: 28px 0; }
+    section + section { border-top: none; }
+    .print-break { break-before: page; }
+    .months, .checkpoints, .extras, .plans { grid-template-columns: repeat(3, 1fr); }
+    .two { grid-template-columns: 1fr 1fr; }
+    .month, .plan, .extra, .terms, .steps li, .cp { break-inside: avoid; }
     .month, .plan { box-shadow: none; }
+    .plans { margin-top: 20px; }
+    .plan-head { padding: 16px 18px 14px; }
+    .plan .cost { font-size: 28px; margin-top: 6px; }
+    .plan .desc { min-height: 0; margin-top: 6px; }
+    .plan-body { padding: 0 18px 14px; }
+    .plan h4 { margin: 12px 0 4px; }
+    .plan li { padding: 3px 0; font-size: 13.5px; }
+    .extras { margin-top: 16px; }
   }
 </style>
 </head>
@@ -126,7 +149,7 @@
   <div class="wrap">
     <div class="topbar">
       <div class="brand">Engage <span>Positive</span></div>
-      <div class="date">27 November 2026</div>
+      <div style="display:flex;align-items:center;gap:16px"><div class="date">27 November 2026</div><a class="dl" href="bazaar-proposal.pdf" download>Download PDF</a></div>
     </div>
     <div class="hero">
       <div class="eyebrow">Proposal for Bazaar.in</div>
@@ -200,7 +223,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="print-break">
     <div class="wrap">
       <h2>Packages and pricing</h2>
       <p class="sub">Three fixed monthly packages. Each step up adds more volume, hands-on implementation and the outside proof (PR, outreach, reviews) that AI engines need before they recommend Bazaar.</p>
@@ -251,10 +274,6 @@
     <div>
       <div class="brand">Engage Positive</div>
       <div>4th Floor, N Towers, 25 Tex Park Road, Kalapatti Main Rd, Coimbatore 641014</div>
-    </div>
-    <div>
-      <b>[Sender Name]</b>, [Sender Title]<br>
-      [Email] · [Phone]
     </div>
   </div>
 </footer>
